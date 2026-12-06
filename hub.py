@@ -31,7 +31,7 @@ import socket
 import subprocess
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.realpath(__file__))
 PRIMARY = os.environ.get("HUB_PRIMARY", "192.168.86.100")
 KEY = os.environ.get("HUB_SSH_KEY") or os.path.expanduser("~/.ssh/id_ed25519")
 
