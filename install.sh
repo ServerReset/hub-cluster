@@ -30,11 +30,11 @@ mkdir -p "$DEST"
 cp -a "$SRC/." "$DEST/"
 chmod +x "$DEST/hub" "$DEST"/*.sh "$DEST/hooks/"*.sh 2>/dev/null || true
 
-if [ ! -w "$PREFIX" ]; then
+mkdir -p "$PREFIX/bin" 2>/dev/null || true
+if [ ! -w "$PREFIX/bin" ]; then
     PREFIX="$HOME/.local"
     mkdir -p "$PREFIX/bin"
 fi
-mkdir -p "$PREFIX/bin" 2>/dev/null || true
 ln -sf "$DEST/hub" "$PREFIX/bin/hub" 2>/dev/null || true
 
 say "installed to $DEST"
