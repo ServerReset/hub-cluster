@@ -37,6 +37,7 @@ c.setdefault('failover', {})['hook_promote'] = 'hooks/promote-pi4.sh'
 c['failover']['hook_demote'] = 'hooks/demote.sh'
 c['failover']['auto'] = True
 c['sync']['keep'] = 1
+c['sync']['mode'] = 'tree'
 c['sync']['extract_skip'] = ['opencode-bin']
 print(json.dumps(c, indent=1))
 PY
