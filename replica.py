@@ -48,8 +48,8 @@ def _default_key():
 
 
 KEY = os.environ.get("REPLICA_KEY") or _default_key()
-TOKEN = "/etc/replica/github.token"
-PASSPHRASE = "/etc/replica/offsite.passphrase"
+TOKEN = os.environ.get("REPLICA_TOKEN_FILE", "/etc/replica/github.token")
+PASSPHRASE = os.environ.get("REPLICA_PASSPHRASE_FILE", "/etc/replica/offsite.passphrase")
 LOG = os.environ.get("REPLICA_LOG", "/var/log/replica.log")
 
 

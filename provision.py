@@ -172,7 +172,7 @@ def write_windows(disk, img):
         die("run as Administrator")
     ps(f"Set-Disk -Number {disk} -IsReadOnly $false")
     ps(f"Clear-Disk -Number {disk} -RemoveData -RemoveOEM -Confirm:$false", check=False)
-    ps(f"Set-Disk -Number {disk} -IsOffline $true")
+    ps(f"Set-Disk -Number {disk} -IsOffline $true", check=False)
     say(f"writing {img} -> PhysicalDrive{disk}")
     fd = os.open(rf"\\.\PhysicalDrive{disk}", os.O_WRONLY | os.O_BINARY)
     n = 0
@@ -187,7 +187,7 @@ def write_windows(disk, img):
         os.fsync(fd)
     finally:
         os.close(fd)
-    ps(f"Set-Disk -Number {disk} -IsOffline $false")
+    ps(f"Set-Disk -Number {disk} -IsOffline $false", check=False)
     ps("Update-HostStorageCache")
     say(f"wrote {n/1e9:.1f} GB")
 

@@ -11,6 +11,8 @@ cat > "$BASE/run.sh" <<'EOS'
 export REPLICA_CONFIG=/share/replica/etc/replica.json
 export REPLICA_STATE=/share/replica/var
 export REPLICA_KEY=/share/replica/etc/id_ed25519
+export REPLICA_TOKEN_FILE=/share/replica/etc/github.token
+export REPLICA_PASSPHRASE_FILE=/share/replica/etc/offsite.passphrase
 export REPLICA_LOG=/share/replica/replica.log
 exec /usr/bin/python3 /share/tools/replica/replica.py "$@"
 EOS

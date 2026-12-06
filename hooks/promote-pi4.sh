@@ -3,10 +3,10 @@
 # This is the only node that can bring Home Assistant back without a human:
 # restore the newest core backup (HA + apps + data) and start core.
 set -u
-BASE=/share/replica
+BASE=/share/replica/var
 say() { echo "[promote-pi4] $*"; }
 
-CORE=$(ls -1t "$BASE"/var/snapshots/*/*.tar 2>/dev/null | head -1)
+CORE=$(ls -1t "$BASE"/core/*.tar 2>/dev/null | head -1)
 if [ -z "$CORE" ]; then
     say "no core backup in $BASE/var/snapshots; starting the existing config"
 else

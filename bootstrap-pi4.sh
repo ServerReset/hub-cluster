@@ -10,7 +10,7 @@ set -eu
 HOST=${1:-192.168.86.102}
 KEY=${2:-/data/.ssh/homelab_ed25519}
 SSH="ssh -p 22222 -i $KEY -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
-SCP="scp -P 22222 -i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+SCP="scp -O -P 22222 -i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 say() { echo "== $*"; }
 
 say "waiting for host SSH on $HOST:22222"
@@ -21,7 +21,7 @@ until $SSH root@"$HOST" true 2>/dev/null; do
 done
 
 say "hostname + stop HA (standby must not run a second active HA)"
-$SSH root@"$HOST" 'ha host update --hostname ha-standby || true; ha core stop || true'
+$SSH root@"$HOST" 'ha host options --hostname ha-standby || true; ha core stop || true'
 
 say "copying the replica kit to /share/tools/replica"
 tar -C /share/tools -czf - replica | $SSH root@"$HOST" \
@@ -38,6 +38,7 @@ c['failover']['hook_demote'] = 'hooks/demote.sh'
 c['failover']['auto'] = True
 c['sync']['keep'] = 1
 c['sync']['mode'] = 'tree'
+c['sync']['dest'] = '/share/replica/var'
 c['sync']['extract_skip'] = ['opencode-bin']
 print(json.dumps(c, indent=1))
 PY
@@ -75,9 +76,23 @@ opts = {
 }
 print(json.dumps(opts, indent=1))
 PY
-$SSH root@"$HOST" 'ha apps stop a0d7b954_ssh >/dev/null 2>&1 || true; mkdir -p /mnt/data/supervisor/addons/data/a0d7b954_ssh'
-$SCP /tmp/pi4-ssh-options.json root@"$HOST":/mnt/data/supervisor/addons/data/a0d7b954_ssh/options.json
-$SSH root@"$HOST" 'ha apps start a0d7b954_ssh || true'
+$SSH root@"$HOST" 'ha apps stop a0d7b954_ssh >/dev/null 2>&1 || true'
+{ printf '{"options":'; cat /tmp/pi4-ssh-options.json; printf '}'; } > /tmp/pi4-ssh-wrapped.json
+$SCP /tmp/pi4-ssh-wrapped.json root@"$HOST":/tmp/pi4-wrapped.json
+$SSH root@"$HOST" 'python3 -' <<'PY'
+import json, urllib.request
+body = open("/tmp/pi4-wrapped.json", "rb").read()
+tok = json.load(open("/mnt/data/supervisor/cli.json"))["access_token"]
+req = urllib.request.Request(
+    "http://172.30.32.2/addons/a0d7b954_ssh/options", data=body, method="POST",
+    headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+try:
+    with urllib.request.urlopen(req, timeout=60) as r:
+        print("options:", r.read()[:200])
+except Exception as e:
+    print("options failed:", e)
+PY
+$SSH root@"$HOST" 'rm -f /tmp/pi4-wrapped.json; ha apps restart a0d7b954_ssh || true'
 
 say "Pi 4 is bootstrapped. Verify from the primary:"
 echo "  ssh -p 22 hassio@$HOST 'python3 /share/tools/replica/replica.py --config /share/replica/etc/replica.json status'"
