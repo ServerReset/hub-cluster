@@ -1,0 +1,28 @@
+{
+  "image_repo": "home-assistant/operating-system",
+  "description": "Board names used by HAOS releases. restore.py resolves the exact release asset by name; this file is the human/agent reference and alias map.",
+  "boards": {
+    "rpi5-64": {"aliases": ["raspberrypi5-64", "pi5"], "note": "Raspberry Pi 5 (this hub)"},
+    "rpi4-64": {"aliases": ["raspberrypi4-64", "pi4"], "note": "Raspberry Pi 4 / CM4"},
+    "rpi3-64": {"aliases": ["raspberrypi3-64", "pi3"], "note": "Raspberry Pi 3 / Zero 2 W (64-bit)"},
+    "yellow": {"aliases": ["home-assistant-yellow"], "note": "Home Assistant Yellow"},
+    "green": {"aliases": ["home-assistant-green"], "note": "Home Assistant Green"},
+    "generic-x86-64": {"aliases": ["x86_64", "amd64"], "note": "PC / Proxmox / NUC"},
+    "generic-aarch64": {"aliases": ["arm64", "aarch64-vm"], "note": "ARM VM / SBC"},
+    "odroid-n2": {"aliases": ["odroid-n2-plus"], "note": "ODROID-N2/N2+"},
+    "odroid-c4": {"aliases": [], "note": "ODROID-C4"},
+    "odroid-m1": {"aliases": [], "note": "ODROID-M1"},
+    "khadas-vim3": {"aliases": [], "note": "Khadas VIM3"}
+  },
+  "known_release_coverage": {
+    "18.5": ["rpi3-64", "rpi4-64", "rpi5-64", "yellow"],
+    "18.4": ["generic-aarch64", "generic-x86-64", "green", "khadas-vim3",
+             "odroid-c2", "odroid-c4", "odroid-m1", "odroid-m1s", "odroid-n2",
+             "rpi3-64", "rpi4-64", "rpi5-64", "yellow"]
+  },
+  "notes": [
+    "restore.py queries the release for haos_<board>-<version>.img.xz.",
+    "If the exact version has no image for the board, it falls back to the newest stable release that does.",
+    "All images come from the official home-assistant/operating-system GitHub releases."
+  ]
+}

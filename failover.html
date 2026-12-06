@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homelab failover</title>
+<style>
+ body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0f1216;color:#e8eef7;
+      display:grid;place-items:center;min-height:100vh}
+ main{max-width:40rem;padding:2rem;border:1px solid #2a3340;border-radius:14px;background:#141a21}
+ h1{margin:0 0 .4rem;font-size:1.6rem}
+ p{color:#a9b6c6}
+ code{background:#0c1117;padding:.15rem .4rem;border-radius:6px}
+ a{color:#7cc4ff}
+ .pill{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:#3a2a12;
+       color:#ffcf7a;font-size:.8rem;margin-bottom:1rem}
+</style>
+</head>
+<body><main>
+ <div class="pill">FAILOVER MODE</div>
+ <h1>The primary hub is offline</h1>
+ <p>This page is served by the standby. DNS is running; the agent is at
+    <a href="https://192.168.86.100:4443">https://192.168.86.100:4443</a>.</p>
+ <p>Home Assistant needs the core backup restored on an HAOS node. The docs are
+    available under <a href="/docs/">/docs/</a>.</p>
+ <p>Recovery runbook: <code>recover/RECOVERY.md</code> in the private mirror.</p>
+</main></body>
+</html>

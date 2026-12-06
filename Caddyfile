@@ -1,0 +1,17 @@
+{
+    admin off
+}
+
+# Served only while the standby holds the VIP. Caddy is started by
+# replica/hooks/promote.sh after `ip addr add`; binding to the VIP means it
+# cannot accidentally answer on the standby's own address.
+https://lordreset.duckdns.org {
+    bind {$REPLICA_VIP}
+    tls /var/lib/replica/live/ssl-family/fullchain.pem /var/lib/replica/live/ssl-family/key.pem
+    root * /opt/replica/failover
+    file_server
+    handle_path /docs/* {
+        root * /var/lib/replica/live/docs
+        file_server
+    }
+}

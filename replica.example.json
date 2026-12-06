@@ -1,0 +1,57 @@
+{
+ "cluster": "homelab",
+ "self": "auto",
+ "vip": "192.168.86.100",
+ "vip_iface": "wlan0",
+ "nodes": [
+  {
+   "name": "primary",
+   "role": "primary",
+   "address": "192.168.86.100",
+   "port": 22,
+   "tailnet": "",
+   "mac": "",
+   "vip_iface": "eth0",
+   "user": "root",
+   "priority": 10
+  },
+  {
+   "name": "standby-1",
+   "role": "standby",
+   "address": "192.168.86.102",
+   "port": 22,
+   "tailnet": "",
+   "mac": "",
+   "vip_iface": "eth0",
+   "user": "root",
+   "priority": 20
+  }
+ ],
+ "sync": {
+  "hours": 12,
+  "keep": 1,
+  "dest": "/var/lib/replica",
+  "vault_glob": "/share/backups/hub-*.tar.gz",
+  "core_glob": "/backup/*.tar",
+  "rsync_sudo": true
+ },
+ "failover": {
+  "auto": false,
+  "check_seconds": 120,
+  "threshold": 5,
+  "vip": true
+ },
+ "dns": {
+  "upstream": "192.168.86.216",
+  "listen_vip": true
+ },
+ "pihole": {
+  "primary_api": "http://192.168.86.216/api",
+  "extra_instances": []
+ },
+ "github": {
+  "owner": "ServerReset",
+  "vault_repo": "homelab-vault",
+  "core_repo": "pi-core-vault"
+ }
+}
